@@ -27,7 +27,7 @@ const server = http.createServer(async (req, res) => {
         const { prompt } = JSON.parse(body);
         const apiKey = process.env.REPLICATE_API_KEY;
 
-        const response = await fetch("https://api.replicate.com/v1/models/black-forest-labs/flux-1.1-pro/predictions", {
+        const response = await fetch("https://api.replicate.com/v1/models/black-forest-labs/flux-1.1-pro-ultra/predictions", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${apiKey}`,
@@ -35,7 +35,12 @@ const server = http.createServer(async (req, res) => {
             Prefer: "wait",
           },
           body: JSON.stringify({
-            input: { prompt: prompt || "A beautiful landscape" },
+            input: {
+              prompt: prompt || "A beautiful landscape",
+              output_format: "jpg",
+              output_quality: 95,
+              aspect_ratio: "2:3",
+            },
           }),
         });
 
