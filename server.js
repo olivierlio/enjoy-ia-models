@@ -5,6 +5,10 @@ const app = express();
 const PORT = 5000;
 
 app.use(express.json());
+app.use((req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  next();
+});
 app.use(express.static(path.join(__dirname)));
 
 app.get("/", (req, res) => {
